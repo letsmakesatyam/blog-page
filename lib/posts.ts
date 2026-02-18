@@ -20,7 +20,7 @@ export async function getPostByName(
       headers: {
         Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
       },
-      next: { revalidate: 60 },
+
     }
   )
 
@@ -40,7 +40,7 @@ export async function getPostByName(
     source: rawMDX,
     options: { parseFrontmatter: true },
     components: { Video, CustomImage },
-    
+
   })
 
   const id = fileName.replace(/\.mdx$/, "")
@@ -63,7 +63,7 @@ export async function getPostsMeta(): Promise<Meta[] | undefined> {
       headers: {
         Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
       },
-      next: { revalidate: 60 },
+
     }
   )
 

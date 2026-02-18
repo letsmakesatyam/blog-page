@@ -29,10 +29,10 @@ export default function Navbar() {
                 {/* Social Icons */}
                 <div className="flex items-center gap-5">
                     {[
-                        { href: "https://www.youtube.com/@DaveGrayTeachesCode", icon: <FaYoutube />, label: "YouTube", color: "#ff4444" },
-                        { href: "https://courses.davegray.codes/", icon: <FaLaptop />, label: "Courses", color: "#a78bfa" },
-                        { href: "https://github.com/gitdagray", icon: <FaGithub />, label: "GitHub", color: "#e5e7eb" },
-                        { href: "https://twitter.com/yesdavidgray", icon: <FaTwitter />, label: "Twitter", color: "#38bdf8" },
+                        { href: "/", icon: <FaYoutube />, label: "YouTube", color: "#ff4444" },
+                        { href: "/", icon: <FaLaptop />, label: "Courses", color: "#a78bfa" },
+                        { href: "https://github.com/letsmakesatyam", icon: <FaGithub />, label: "GitHub", color: "#e5e7eb" },
+                        { href: "/", icon: <FaTwitter />, label: "Twitter", color: "#38bdf8" },
                     ].map(({ href, icon, label, color }) => (
                         <Link
                             key={label}
