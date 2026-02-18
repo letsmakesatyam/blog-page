@@ -1,58 +1,86 @@
-import fs from 'fs'
-import path from 'path'
-import matter from 'gray-matter'
-import { remark } from 'remark'
-import html from 'remark-html'
+import { compileMDX } from "next-mdx-remote/rsc"
 
-const postsDirectory = path.join(process.cwd(), 'blogposts')
-
-export function getSortedPostsData() {
-    // Get file names under /posts
-    const fileNames = fs.readdirSync(postsDirectory);
-    const allPostsData = fileNames.map((fileName) => {
-        // Remove ".md" from file name to get id
-        const id = fileName.replace(/\.md$/, '');
-
-        // Read markdown file as string
-        const fullPath = path.join(postsDirectory, fileName);
-        const fileContents = fs.readFileSync(fullPath, 'utf8');
-
-        // Use gray-matter to parse the post metadata section
-        const matterResult = matter(fileContents);
-
-        const blogPost: BlogPost = {
-            id,
-            title: matterResult.data.title,
-            date: matterResult.data.date,
-        }
-
-        // Combine the data with the id
-        return blogPost
-    });
-    // Sort posts by date
-    return allPostsData.sort((a, b) => a.date < b.date ? 1 : -1);
+type Filetree = {
+  tree: {
+    path: string
+  }[]
 }
 
-export async function getPostData(id: string) {
-    const fullPath = path.join(postsDirectory, `${id}.md`);
-    const fileContents = fs.readFileSync(fullPath, 'utf8');
+const GITHUB_OWNER = "letsmakesatyam"
+const GITHUB_REPO = "blog-posts"
+const GITHUB_BRANCH = "master" // your repo branch
 
-    // Use gray-matter to parse the post metadata section
-    const matterResult = matter(fileContents);
-
-    const processedContent = await remark()
-        .use(html)
-        .process(matterResult.content);
-
-    const contentHtml = processedContent.toString();
-
-    const blogPostWithHTML: BlogPost & { contentHtml: string } = {
-        id,
-        title: matterResult.data.title,
-        date: matterResult.data.date,
-        contentHtml,
+export async function getPostByName(
+  fileName: string
+): Promise<BlogPost | undefined> {
+  const res = await fetch(
+    `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${fileName}`,
+    {
+      headers: {
+        Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      },
+      next: { revalidate: 60 },
     }
+  )
 
-    // Combine the data with the id
-    return blogPostWithHTML
+  if (!res.ok) {
+    console.error("Failed to fetch post:", fileName, res.status)
+    return undefined
+  }
+
+  const rawMDX = await res.text()
+  if (!rawMDX || rawMDX === "404: Not Found") return undefined
+
+  const { frontmatter, content } = await compileMDX<{
+    title: string
+    date: string
+    tags: string[]
+  }>({
+    source: rawMDX,
+    options: { parseFrontmatter: true },
+  })
+
+  const id = fileName.replace(/\.mdx$/, "")
+
+  return {
+    meta: {
+      id,
+      title: frontmatter.title,
+      date: frontmatter.date,
+      tags: frontmatter.tags,
+    },
+    content,
+  }
+}
+
+export async function getPostsMeta(): Promise<Meta[] | undefined> {
+  const res = await fetch(
+    `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/git/trees/${GITHUB_BRANCH}?recursive=1`,
+    {
+      headers: {
+        Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      },
+      next: { revalidate: 60 },
+    }
+  )
+
+  if (!res.ok) {
+    console.error("GitHub tree fetch failed:", res.status)
+    return undefined
+  }
+
+  const repoFiletree: Filetree = await res.json()
+
+  const mdxFiles = repoFiletree.tree
+    .map((obj) => obj.path)
+    .filter((path) => path.endsWith(".mdx"))
+
+  const posts: Meta[] = []
+
+  for (const file of mdxFiles) {
+    const post = await getPostByName(file)
+    if (post) posts.push(post.meta)
+  }
+
+  return posts.sort((a, b) => (a.date < b.date ? 1 : -1))
 }

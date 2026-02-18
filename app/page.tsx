@@ -11,6 +11,7 @@ export default function Home() {
           I&apos;m <span className="font-bold">Satyam</span>.
         </span>
       </p>
+      {/* @ts-expect-error Async Server Component */}
       <Posts />
     </div>
   )
