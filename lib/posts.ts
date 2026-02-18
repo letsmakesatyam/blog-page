@@ -1,5 +1,6 @@
 import { compileMDX } from "next-mdx-remote/rsc"
-
+import Video from "@/app/components/Video"
+import CustomImage from "@/app/components/CustomImages"
 type Filetree = {
   tree: {
     path: string
@@ -38,6 +39,8 @@ export async function getPostByName(
   }>({
     source: rawMDX,
     options: { parseFrontmatter: true },
+    components: { Video, CustomImage },
+    
   })
 
   const id = fileName.replace(/\.mdx$/, "")
