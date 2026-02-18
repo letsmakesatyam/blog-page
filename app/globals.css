@@ -1,3 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#0d0d14] text-gray-100 antialiased;
+    background-image: 
+      radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(6, 182, 212, 0.06) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-violet-400 via-indigo-400 to-cyan-400 bg-clip-text text-transparent;
+  }
+
+  .gradient-text-hover {
+    @apply transition-all duration-300;
+    background: linear-gradient(135deg, #a78bfa, #818cf8, #67e8f9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300;
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 30px rgba(124, 58, 237, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .tag-pill {
+    @apply px-3 py-1 rounded-full text-sm font-medium transition-all duration-200;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(6, 182, 212, 0.2));
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    color: #a78bfa;
+  }
+
+  .tag-pill:hover {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(6, 182, 212, 0.35));
+    border-color: rgba(124, 58, 237, 0.6);
+    color: #c4b5fd;
+    transform: translateY(-1px);
+  }
+}
+
+@layer utilities {
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 30px rgba(124, 58, 237, 0.5);
+  }
+}
+
+/* Prose overrides for dark theme */
+.prose {
+  --tw-prose-body: #d1d5db;
+  --tw-prose-headings: #f9fafb;
+  --tw-prose-links: #a78bfa;
+  --tw-prose-bold: #f3f4f6;
+  --tw-prose-counters: #9ca3af;
+  --tw-prose-bullets: #6b7280;
+  --tw-prose-hr: rgba(255,255,255,0.1);
+  --tw-prose-quotes: #e5e7eb;
+  --tw-prose-quote-borders: #7c3aed;
+  --tw-prose-captions: #9ca3af;
+  --tw-prose-code: #c4b5fd;
+  --tw-prose-pre-code: #e5e7eb;
+  --tw-prose-pre-bg: rgba(255,255,255,0.05);
+  --tw-prose-th-borders: rgba(255,255,255,0.15);
+  --tw-prose-td-borders: rgba(255,255,255,0.08);
+}

@@ -1,3 +1,4 @@
+
 import getFormattedDate from "@/lib/getFormattedDate"
 import { getPostByName } from "@/lib/posts"
 import { notFound } from "next/navigation"
@@ -38,37 +39,53 @@ export default async function Post({ params: { postId } }: Props) {
     <Link
       key={i}
       href={`/tags/${tag}`}
-      className="text-blue-500 hover:underline"
+      className="tag-pill"
     >
-      {tag}
+      #{tag}
     </Link>
   ))
 
   return (
-    <main className="max-w-2xl mx-auto px-4">
-      <h2 className="text-3xl font-bold mt-6 mb-2">{meta.title}</h2>
+    <div className="max-w-3xl mx-auto px-6 py-12">
+      {/* Back link */}
+      <Link
+        href="/"
+        className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-violet-400 transition-colors duration-200 mb-10 group"
+      >
+        <span className="group-hover:-translate-x-1 transition-transform duration-200">←</span>
+        Back to home
+      </Link>
 
-      <p className="text-sm text-gray-500 dark:text-gray-400">
-        {pubDate}
-      </p>
+      {/* Article card */}
+      <article className="glass-card p-8 sm:p-10">
+        {/* Header */}
+        <header className="mb-8 pb-8 border-b border-white/10">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-50 leading-tight mb-3">
+            {meta.title}
+          </h1>
+          <time className="inline-flex items-center gap-2 text-sm text-gray-500 font-medium">
+            <span className="w-1.5 h-1.5 rounded-full bg-violet-500 inline-block" />
+            {pubDate}
+          </time>
+        </header>
 
-      <article className="prose dark:prose-invert max-w-none mt-6">
-        {content}
+        {/* Content */}
+        <div className="prose prose-lg max-w-none">
+          {content}
+        </div>
+
+        {/* Tags */}
+        {tags && tags.length > 0 && (
+          <footer className="mt-10 pt-8 border-t border-white/10">
+            <p className="text-xs text-gray-500 uppercase tracking-widest font-semibold mb-3">
+              Related Topics
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {tags}
+            </div>
+          </footer>
+        )}
       </article>
-
-      <section className="mt-10">
-        <h3 className="font-semibold mb-2">Related:</h3>
-        <div className="flex flex-wrap gap-3">{tags}</div>
-      </section>
-
-      <p className="mt-10 mb-12">
-        <Link
-          href="/"
-          className="text-blue-500 hover:underline"
-        >
-          ← Back to home
-        </Link>
-      </p>
-    </main>
+    </div>
   )
 }

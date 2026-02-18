@@ -1,26 +1,57 @@
+"use client"
 import Link from "next/link"
 import { FaYoutube, FaTwitter, FaGithub, FaLaptop } from "react-icons/fa"
 
 export default function Navbar() {
     return (
-        <nav className="bg-slate-600 p-4 sticky top-0 drop-shadow-xl z-10">
-            <div className="prose prose-xl mx-auto flex justify-between flex-col sm:flex-row">
-                <h1 className="text-3xl font-bold text-white grid place-content-center mb-2 md:mb-0">
-                    <Link href="/" className="text-white/90 no-underline hover:text-white">Satyam Revgade</Link>
-                </h1>
-                <div className="flex flex-row justify-center sm:justify-evenly align-middle gap-4 text-white text-4xl lg:text-5xl">
-                    <Link className="text-white/90 hover:text-white" href="https://www.youtube.com/@DaveGrayTeachesCode">
-                        <FaYoutube />
-                    </Link>
-                    <Link className="text-white/90 hover:text-white" href="https://courses.davegray.codes/">
-                        <FaLaptop />
-                    </Link>
-                    <Link className="text-white/90 hover:text-white" href="https://github.com/gitdagray">
-                        <FaGithub />
-                    </Link>
-                    <Link className="text-white/90 hover:text-white" href="https://twitter.com/yesdavidgray">
-                        <FaTwitter />
-                    </Link>
+        <nav className="sticky top-0 z-50 w-full border-b border-white/10"
+            style={{
+                background: 'rgba(13, 13, 20, 0.8)',
+                backdropFilter: 'blur(20px)',
+                WebkitBackdropFilter: 'blur(20px)',
+            }}
+        >
+            <div className="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+                {/* Brand */}
+                <Link
+                    href="/"
+                    className="text-xl font-bold tracking-tight transition-all duration-300 hover:scale-105"
+                    style={{
+                        background: 'linear-gradient(135deg, #a78bfa, #818cf8, #67e8f9)',
+                        WebkitBackgroundClip: 'text',
+                        WebkitTextFillColor: 'transparent',
+                        backgroundClip: 'text',
+                    }}
+                >
+                    Satyam Revgade
+                </Link>
+
+                {/* Social Icons */}
+                <div className="flex items-center gap-5">
+                    {[
+                        { href: "https://www.youtube.com/@DaveGrayTeachesCode", icon: <FaYoutube />, label: "YouTube", color: "#ff4444" },
+                        { href: "https://courses.davegray.codes/", icon: <FaLaptop />, label: "Courses", color: "#a78bfa" },
+                        { href: "https://github.com/gitdagray", icon: <FaGithub />, label: "GitHub", color: "#e5e7eb" },
+                        { href: "https://twitter.com/yesdavidgray", icon: <FaTwitter />, label: "Twitter", color: "#38bdf8" },
+                    ].map(({ href, icon, label, color }) => (
+                        <Link
+                            key={label}
+                            href={href}
+                            aria-label={label}
+                            className="text-2xl text-gray-400 transition-all duration-300 hover:scale-125 hover:-translate-y-0.5"
+                            style={{ '--hover-color': color } as React.CSSProperties}
+                            onMouseEnter={(e) => {
+                                (e.currentTarget as HTMLElement).style.color = color;
+                                (e.currentTarget as HTMLElement).style.filter = `drop-shadow(0 0 8px ${color}80)`;
+                            }}
+                            onMouseLeave={(e) => {
+                                (e.currentTarget as HTMLElement).style.color = '';
+                                (e.currentTarget as HTMLElement).style.filter = '';
+                            }}
+                        >
+                            {icon}
+                        </Link>
+                    ))}
                 </div>
             </div>
         </nav>
