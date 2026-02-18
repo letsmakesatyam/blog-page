@@ -1,15 +1,25 @@
 
 import getFormattedDate from "@/lib/getFormattedDate"
-import { getPostByName } from "@/lib/posts"
+import { getPostByName, getPostsMeta } from "@/lib/posts"
 import { notFound } from "next/navigation"
 import Link from "next/link"
 
-export const revalidate = 0
+export const revalidate = 86400
 
 type Props = {
   params: {
     postId: string
   }
+}
+
+export async function generateStaticParams() {
+  const posts = await getPostsMeta()
+
+  if (!posts) return []
+
+  return posts.map((post) => ({
+    postId: post.id
+  }))
 }
 
 export async function generateMetadata({ params: { postId } }: Props) {
